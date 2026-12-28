@@ -48,12 +48,14 @@ import fr.paris.lutece.plugins.appointment.web.dto.AppointmentFormDTO;
 import fr.paris.lutece.plugins.genericattributes.business.Entry;
 import fr.paris.lutece.plugins.genericattributes.business.EntryFilter;
 import fr.paris.lutece.plugins.genericattributes.business.EntryHome;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.portal.service.util.AppPropertiesService;
 
 @ApplicationScoped
 public class FillingFormService implements IFillingForm
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     @Override
     public AppointmentDTO fillFormAppointmentAttribut( HttpServletRequest request, AppointmentDTO appointment )
     {
@@ -92,7 +94,7 @@ public class FillingFormService implements IFillingForm
             }
             catch( Exception e )
             {
-                AppLogService.error( "Erreur de réccupération de reponse de l'entrie: {} id: {}", entry.getTitle( ), entry.getIdEntry( ) );
+                LOGGER.error( "The answer to the entry {} of an appointment form cannot be read: {}", entry.getIdEntry( ), e.getClass( ).getSimpleName( ) );
             }
         }
 
